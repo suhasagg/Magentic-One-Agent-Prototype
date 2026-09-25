@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: magentic-control-plane}
+spec:
+ replicas: 3
+ selector: {matchLabels: {app: magentic}}
+ template:
+  metadata: {labels: {app: magentic}}
+  spec:
+   automountServiceAccountToken: false
+   containers:
+   - name: api
+     image: magentic-inspired:1.0
+     securityContext: {runAsNonRoot: true, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+     resources: {requests: {cpu: "250m", memory: "256Mi"}, limits: {cpu: "2", memory: "1Gi"}}

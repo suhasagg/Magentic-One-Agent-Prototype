@@ -1,0 +1,13 @@
+[project]
+name="magentic-inspired-production"
+version="1.0.0"
+requires-python=">=3.11"
+dependencies=["langgraph>=1.0","langchain-core>=1.0","langchain-openai>=1.0","pydantic>=2.11",
+"fastapi>=0.116","uvicorn[standard]>=0.35","httpx>=0.28","tenacity>=9.1","structlog>=25.4",
+"opentelemetry-api>=1.36","opentelemetry-sdk>=1.36","psycopg[binary,pool]>=3.2",
+"langgraph-checkpoint-postgres>=3.0","playwright>=1.55","beautifulsoup4>=4.13"]
+[project.optional-dependencies]
+autogen=["autogen-agentchat>=0.7","autogen-ext[openai]>=0.7"]
+dev=["pytest>=8.4","pytest-asyncio>=1.1","ruff>=0.12","mypy>=1.17"]
+[tool.pytest.ini_options]
+pythonpath=["src"];asyncio_mode="auto"
