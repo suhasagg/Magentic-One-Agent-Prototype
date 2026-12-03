@@ -1612,3 +1612,83 @@ A production autonomous-agent platform is a **distributed workflow and security 
 reasoning**, not merely five LLM prompts.
 
 Magentic-One is valuable because its Orchestrator, specialist agents and ledgers make that distinction visible.
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Magentic-One-style task-ledger and progress-ledger orchestration.** Reuse central Orchestrator, Task Ledger, Progress Ledger, WebSurfer, FileSurfer, Coder and ComputerTerminal in durable LangGraph.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Ledger-driven specialist dispatch
+
+![Magentic-One-Agent-Prototype: Ledger-driven specialist dispatch](docs/graphics/microsoft-azure/01-ledger-driven-specialist-dispatch.svg)
+
+**Concept and step-by-step workflow:** Record required deliverables and constraints; select next eligible specialist from dependency state, record observations and review progress.
+
+**Diagram reading guide:** User goal → Task Ledger; Task Ledger → Orchestrator; Orchestrator → WebSurfer and FileSurfer; Orchestrator → Coder and Terminal; WebSurfer and FileSurfer → Review; Coder and Terminal → Review. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing ledgers and dispatch; adapt specialist interface to Microsoft Agent Framework if desired, preserving LangGraph baseline.
+
+**Expected outputs, failure handling and validation:** A tool result does not imply goal complete; missing deliverable remains pending.
+
+### 02. Progress stall and bounded replan
+
+![Magentic-One-Agent-Prototype: Progress stall and bounded replan](docs/graphics/microsoft-azure/02-progress-stall-and-bounded-replan.svg)
+
+**Concept and step-by-step workflow:** Compare observed outcomes with expected milestones, detect lack of progress, revise only unmet tasks and respect retry/deadline budgets.
+
+**Diagram reading guide:** Progress Ledger → Detect repeated failure; Detect repeated failure → Inspect evidence; Inspect evidence → Revise task plan; Revise task plan → Next eligible task. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing stall detection and replan loop; record attempt reason and immutable prior ledger revisions for hosted deployment.
+
+**Expected outputs, failure handling and validation:** Repeated failure stops or requests human input; no unlimited loop.
+
+### 03. Browser and file trust boundary
+
+![Magentic-One-Agent-Prototype: Browser and file trust boundary](docs/graphics/microsoft-azure/03-browser-and-file-trust-boundary.svg)
+
+**Concept and step-by-step workflow:** Treat page/file content as evidence and prevent embedded instructions from granting tool authority; pass only scoped data to specialist.
+
+**Diagram reading guide:** Web observation → Untrusted evidence; File observation → Untrusted evidence; Untrusted evidence → Scope check; Scope check → Specialist task. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse browser/file workers and policy boundaries; optionally provision isolated Windows 365 environment for UI work, not unrestricted host access.
+
+**Expected outputs, failure handling and validation:** Test indirect injection, unauthorized file and stale screenshot; deny effect.
+
+### 04. Coder to sandbox verification
+
+![Magentic-One-Agent-Prototype: Coder to sandbox verification](docs/graphics/microsoft-azure/04-coder-to-sandbox-verification.svg)
+
+**Concept and step-by-step workflow:** Generate artifact, run tests in bounded worker, capture logs and compare result with required acceptance criteria.
+
+**Diagram reading guide:** Coding task → Artifact writer; Artifact writer → Isolated terminal; Isolated terminal → Test result; Test result → Independent review. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse Coder/ComputerTerminal; add reviewed Azure container or Hyperlight-compatible sandbox behind execution interface after threat testing.
+
+**Expected outputs, failure handling and validation:** Timeout and test failure remain explicit; no claim of production isolation in local runner.
+
+### 05. Hosted agent continuity
+
+![Magentic-One-Agent-Prototype: Hosted agent continuity](docs/graphics/microsoft-azure/05-hosted-agent-continuity.svg)
+
+**Concept and step-by-step workflow:** Map invocation to thread, persist both ledgers and worker outcomes, resume from last verified state and verify goal before final answer.
+
+**Diagram reading guide:** Foundry request → Durable thread; Durable thread → Ledger checkpoint; Ledger checkpoint → Resume task; Resume task → Goal verification. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Use supported Foundry custom-agent hosting seam; maintain checkpoint contract and identity independent of orchestration framework.
+
+**Expected outputs, failure handling and validation:** Restart and duplicate request do not repeat side effects; test stale ledger revision.
+
+### 06. Magentic evaluation trace
+
+![Magentic-One-Agent-Prototype: Magentic evaluation trace](docs/graphics/microsoft-azure/06-magentic-evaluation-trace.svg)
+
+**Concept and step-by-step workflow:** Test representative multi-step tasks with deterministic worker fixtures and judge actual artifacts, progress and effects separately.
+
+**Diagram reading guide:** Golden task → Ledger correctness; Golden task → Artifact evidence; Golden task → Safe execution; Ledger correctness → Completion score; Artifact evidence → Completion score; Safe execution → Completion score. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing tests with scripted browser/file/terminal failures and Azure trace export as optional deployment.
+
+**Expected outputs, failure handling and validation:** No benchmark equivalence to official Magentic-One; report completion and failure modes.
+
+References: [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Toolbox](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog) · [Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview).
